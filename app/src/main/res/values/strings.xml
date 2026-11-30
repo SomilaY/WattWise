@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">WattWise</string>
+    <string name="widget_description">See how many days of electricity you have left, right from your home screen.</string>
+</resources>
