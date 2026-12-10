@@ -32,8 +32,9 @@ fun GlassCard(
             // Soft glow underneath (the colored shadow shows on Android 9+)
             .shadow(12.dp, shape, ambientColor = extras.glow.copy(alpha = 0.25f), spotColor = extras.glow.copy(alpha = 0.25f))
             .clip(shape)
-            // Fill fades from lighter (top) to fainter (bottom), like light on glass
-            .background(Brush.verticalGradient(listOf(extras.glassFill, extras.glassFill.copy(alpha = extras.glassFill.alpha * 0.5f))))
+            // Keep one consistent fill so the screen background does not show through
+            // as a darker inner panel in dark mode.
+            .background(extras.glassFill)
             // Edge: bright at the top, fading to nothing. This is the "edge glow".
             .border(1.dp, Brush.verticalGradient(listOf(extras.glassStroke, Color.Transparent)), shape)
             .padding(contentPadding),

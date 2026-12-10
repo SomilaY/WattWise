@@ -1,7 +1,10 @@
 package com.wattwise.feature.dashboard
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AddCard
@@ -21,10 +24,10 @@ fun QuickActions(
     onViewForecasts: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Row(modifier, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        ActionTile(Icons.Rounded.AddCard, "Add purchase", onAddPurchase, Modifier.weight(1f))
-        ActionTile(Icons.Rounded.Speed, "Add reading", onAddReading, Modifier.weight(1f))
-        ActionTile(Icons.Rounded.Power, "Add appliance", onAddAppliance, Modifier.weight(1f))
-        ActionTile(Icons.Rounded.Insights, "Forecasts", onViewForecasts, Modifier.weight(1f))
+    Row(modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        ActionTile(Icons.Rounded.AddCard, "Add purchase", onAddPurchase, Modifier.weight(1f).fillMaxHeight())
+        ActionTile(Icons.Rounded.Speed, "Add reading", onAddReading, Modifier.weight(1f).fillMaxHeight())
+        ActionTile(Icons.Rounded.Power, "Add appliance", onAddAppliance, Modifier.weight(1f).fillMaxHeight())
+        ActionTile(Icons.Rounded.Insights, "Forecasts", onViewForecasts, Modifier.weight(1f).fillMaxHeight())
     }
 }
